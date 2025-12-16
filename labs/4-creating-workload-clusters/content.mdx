@@ -1,0 +1,167 @@
+## Creating Workload Clusters
+
+1\. Select the ***Workspace*** that you created by Clicking on the Dropdown Box on the Top Left
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%202.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+2\. Click on ***Clusters*** on the Left Pane
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%207.png" style={{ width: '200px', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+3\. Click on ***Add Cluster***
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%208.png" style={{ width: '200px', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+4\. Click on ***Create Cluster***
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%209.png" style={{ width: '600px', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+5\. Do the following in the form:
+- **Cluster Name**: Descriptive Cluster Name. Has to be all Lower Case.
+- **SSH Username**: any name. But i prefer to use `konvoy`
+- **SSH Public Key:** Use your own, or use below. If you use your own, make sure you have the private key. 🙂
+
+
+```bash
+ssh-rsa ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCerUlmmalUkJ7Nj75y/vGbvNkNtFpffq/6oADT1wjE2UhU4EQhz7zeXtNp9raCclbaqU4ATWLyPzcJLCozBvIB/QWSYQQcBuL1NPZ2HCXSvyQ7ffJlw8C2cifFzS7XCpOiS6cwAag0+0I9tOOiC7mZX1q8sTHzgdv7WpVB9ozIDhFY8bZu8uJx+Doh8fXr6qUZCJ0L1Ks9tXchJR8ocwsCxNwnI+YMgIty/ogUeERv17uiuxS5HuyzWJ6XNcAF5WP0qbrVZlmd5+ls31JMYhySwuHPoEwI5b8+2+esygcZb82KzFq3B/w/Y1eQsZ634gWubmzudrY06brMuoUkTRmuksQ/ApajgQ0J3d3WO/18JGbQWMaQM+ewHKqcyUcXjn/yRJjo2Oq6g3uptfdHPrYM946mLFl0zdGvOobYd6k6fUIjWbI6SxvZeH0o8cHiIq66cutJ2dy3gOYvDJxf/m9DJewO02J4intM7hVm+818AwsBSgdeyf8zBfH89tzt8Gc= winson.sou@Winsons-MacBook-Pro.local
+```
+
+
+- **Nutanix PC Project:** Select ***No Project***
+- **Nutanix AOS Cluster:** Select ***${cluster}***
+- **Subnet:** Select ***${subnet}***
+- **OS Image**: Select ***nkp-ubuntu-xxxxxx***
+- **Control Plane Endpoint IP:** `${controlPlaneIp}`
+- **Worker Node Autoscaling:** Check or ***Uncheck***, up to you
+- **Worker Node Count:** If Worker Node Autoscaling is Checked, we need to set a min and max. Min is always 4. Max is up to you
+- **Worker Node Memory:**: Leave this as default
+- **Nutanix Storage Container:** Select the Container with the name ***default-xxxxxx*** or ***SelfServiceContainer***. This is where Persistent Volumes will be created
+- **Kubernetes Service Load Balancer Starting IP:** `${lbStartIp}`
+- **Kubernetes Service Load Balancer Ending IP:** `${lbEndIp}`
+
+### This is the image registry where there NKP Container Images are stored in.
+We are using a local registry to store the NKP Container Images as we dont want to be constantly pulling images from the public internet. It's inefficient due to bandwidth and Docker Hub also imposes rate limits:
+ 
+https://docs.docker.com/docker-hub/download-rate-limit/
+
+- **Image Registry Mirror URL:** `https://registry.ntnxlab.local/library`
+- **Image Registry Mirror Username:** `admin`
+- **Image Registry Mirror Password:** `Harbor12345`
+- **Image Registry Mirror CA Certificate:** Copy and Paste the below:
+
+```bash
+-----BEGIN CERTIFICATE-----
+MIIDJjCCAg6gAwIBAgIQNBt1OcbEWocElip0lJjezzANBgkqhkiG9w0BAQsFADAX
+MRUwEwYDVQQDEwx3c2tuLXJvb3QtY2EwHhcNMjUwNDA3MDMwNDE3WhcNMzUwNDA3
+MTUwNDE3WjAfMR0wGwYDVQQDExR3c2tuLWludGVybWVkaWF0ZS1jYTCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBAML7zDi6rXYNP4hcvvXX8qhX7EB881Or
++e8EYNZU3sEMe9EQomiBsbtZM4dbUI09UvOI6bAMS6P6W/W/PVVzpaGrLC0TL3ps
+hSErb3HT+j/42gNuMWi8yDQyGXBqtY+8aQS/MKFrfucQjLCH8xevkoJfegLG4E4D
+v7+BUmpzuIZq3QFzk5X2dnsymHA5nxf19pI4mKDRv4l4WnZkj+5/SgAZE+X2zU5H
+26OU3Izj9qcezgTesC7Ny6vAz+q6zEZkgB+SOGOl4d1xw3kC1vLOkA0R5xk6xs2H
+FHTTtjlp2z4ApEiIe63Pri9KVCF9pZatES4BMA5zVLzFYM0+enSUTDcCAwEAAaNm
+MGQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYE
+FGR/eQTgQlNOsnmfiD8QnxaTad8XMB8GA1UdIwQYMBaAFPgMJW9sq6pQGyXrQLCw
+zvDu9K75MA0GCSqGSIb3DQEBCwUAA4IBAQA8zODhVh1RNk64fXmN8V9z3JLJFzeT
+OMSDLbHXgrRF1d/WxxqJ8vsFg2PJOZ7mlfHXM2cDfGPHebwNugUBqMN2IKLu1Bxh
+WIYyHCOLN31b7EVnSwUX9ldBTQKn1l+Op+UOhjVnPEaVWIH4gOVExpWiE8M5WZxH
+pJEErNZuwJK3OHLPUJRRtxYad4cJ7fFJqb5z407UGY8aGeoni3JNdj9IVZZ1CR21
+kJzdDEuyb5rNFY+weanCoj3oariu2+CDketLRpYchWKdiOU39rDxWmwkwS1gTTSm
+6HBifFZxBOaa/HpUHvv23+cuv7UcplwLwpMEnaiTK3RnCNkN47KxPANk
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIC/TCCAeWgAwIBAgIQOPpgv2EnWX5IgIE0FEMeZDANBgkqhkiG9w0BAQsFADAX
+MRUwEwYDVQQDEwx3c2tuLXJvb3QtY2EwHhcNMjUwNDA3MDMwNDE1WhcNMzUwNDA3
+MTUwNDE1WjAXMRUwEwYDVQQDEwx3c2tuLXJvb3QtY2EwggEiMA0GCSqGSIb3DQEB
+AQUAA4IBDwAwggEKAoIBAQCl/tibXkESw+RsbpPnfNJESu+xbJg+HKMRFq0smPLV
+csfeijecOZEIGbwoj+clzqMafz3HGtnLGDUDrN0HhReMLYUSicvUkEZOrL0+BQLx
+wwhKGGfp21j3QAIpWCOfxc9wbQdMJmKR8bHJFk9ibu7IqJaVXDET37gaEMSrS8Wc
+89p/wIN/blBf40pXIiJC1dux92x54DVqELmaLnA80cx2aDsEFKCuRZ3oziL5blEf
+phzaxamcZSJyNiiNLgKbfVG3GR3MLXJj1+faCC3/j8I1z2arar83p0Yp9AgL9sH2
++aEaZ+daTTpjsUc761v82rycsbxE5f4pRisnn86Kq8qnAgMBAAGjRTBDMA4GA1Ud
+DwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBT4DCVvbKuq
+UBsl60CwsM7w7vSu+TANBgkqhkiG9w0BAQsFAAOCAQEAKM4OpY8grv9mJU1iTC5p
+3iIzFRj7NrrbN7srjSVQsTKV6cU6kVFjhr0TJ+rUdO4wQzAAzvvBNtDn1hKDhnIS
+9A8ag5ufKhWq4bKvoIuOZnV9bKUcbj+G69tr9PhpBIjEztdywuIltvCTfi4+tvev
+rlP3nH8OgxjgHJJWi1fGN5ekpibyg4V9QRcV1dpYI982+RPJpbQCBoyakjluk2gp
+otpX16y2+MyatpUuHihKS7wlLSLlWSD4QsqkNqyQhZjGqpqdNnBzZS3uRBbE8Drj
+4kd3E5l9c+kwIsG2GsW39wh5B8kYPmtoKZCKUXww3wyUV8Bqd01l3SP5F2Fhljod
+aA==
+-----END CERTIFICATE-----
+```
+## **DO NOT CLICK CREATE**
+
+### This is the image registry where a you or a customer's applications are stored in.
+
+- **Image Registry URL**: `https://registry.ntnxlab.local/`
+- **Image Registry Username:** `admin`
+- **Image Registry Password:** `Harbor12345`
+- **Image Registry CA Certificate:** Copy and paste the below:
+
+
+```bash
+-----BEGIN CERTIFICATE-----
+MIIDJjCCAg6gAwIBAgIQNBt1OcbEWocElip0lJjezzANBgkqhkiG9w0BAQsFADAX
+MRUwEwYDVQQDEwx3c2tuLXJvb3QtY2EwHhcNMjUwNDA3MDMwNDE3WhcNMzUwNDA3
+MTUwNDE3WjAfMR0wGwYDVQQDExR3c2tuLWludGVybWVkaWF0ZS1jYTCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBAML7zDi6rXYNP4hcvvXX8qhX7EB881Or
++e8EYNZU3sEMe9EQomiBsbtZM4dbUI09UvOI6bAMS6P6W/W/PVVzpaGrLC0TL3ps
+hSErb3HT+j/42gNuMWi8yDQyGXBqtY+8aQS/MKFrfucQjLCH8xevkoJfegLG4E4D
+v7+BUmpzuIZq3QFzk5X2dnsymHA5nxf19pI4mKDRv4l4WnZkj+5/SgAZE+X2zU5H
+26OU3Izj9qcezgTesC7Ny6vAz+q6zEZkgB+SOGOl4d1xw3kC1vLOkA0R5xk6xs2H
+FHTTtjlp2z4ApEiIe63Pri9KVCF9pZatES4BMA5zVLzFYM0+enSUTDcCAwEAAaNm
+MGQwDgYDVR0PAQH/BAQDAgEGMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYE
+FGR/eQTgQlNOsnmfiD8QnxaTad8XMB8GA1UdIwQYMBaAFPgMJW9sq6pQGyXrQLCw
+zvDu9K75MA0GCSqGSIb3DQEBCwUAA4IBAQA8zODhVh1RNk64fXmN8V9z3JLJFzeT
+OMSDLbHXgrRF1d/WxxqJ8vsFg2PJOZ7mlfHXM2cDfGPHebwNugUBqMN2IKLu1Bxh
+WIYyHCOLN31b7EVnSwUX9ldBTQKn1l+Op+UOhjVnPEaVWIH4gOVExpWiE8M5WZxH
+pJEErNZuwJK3OHLPUJRRtxYad4cJ7fFJqb5z407UGY8aGeoni3JNdj9IVZZ1CR21
+kJzdDEuyb5rNFY+weanCoj3oariu2+CDketLRpYchWKdiOU39rDxWmwkwS1gTTSm
+6HBifFZxBOaa/HpUHvv23+cuv7UcplwLwpMEnaiTK3RnCNkN47KxPANk
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIC/TCCAeWgAwIBAgIQOPpgv2EnWX5IgIE0FEMeZDANBgkqhkiG9w0BAQsFADAX
+MRUwEwYDVQQDEwx3c2tuLXJvb3QtY2EwHhcNMjUwNDA3MDMwNDE1WhcNMzUwNDA3
+MTUwNDE1WjAXMRUwEwYDVQQDEwx3c2tuLXJvb3QtY2EwggEiMA0GCSqGSIb3DQEB
+AQUAA4IBDwAwggEKAoIBAQCl/tibXkESw+RsbpPnfNJESu+xbJg+HKMRFq0smPLV
+csfeijecOZEIGbwoj+clzqMafz3HGtnLGDUDrN0HhReMLYUSicvUkEZOrL0+BQLx
+wwhKGGfp21j3QAIpWCOfxc9wbQdMJmKR8bHJFk9ibu7IqJaVXDET37gaEMSrS8Wc
+89p/wIN/blBf40pXIiJC1dux92x54DVqELmaLnA80cx2aDsEFKCuRZ3oziL5blEf
+phzaxamcZSJyNiiNLgKbfVG3GR3MLXJj1+faCC3/j8I1z2arar83p0Yp9AgL9sH2
++aEaZ+daTTpjsUc761v82rycsbxE5f4pRisnn86Kq8qnAgMBAAGjRTBDMA4GA1Ud
+DwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMB0GA1UdDgQWBBT4DCVvbKuq
+UBsl60CwsM7w7vSu+TANBgkqhkiG9w0BAQsFAAOCAQEAKM4OpY8grv9mJU1iTC5p
+3iIzFRj7NrrbN7srjSVQsTKV6cU6kVFjhr0TJ+rUdO4wQzAAzvvBNtDn1hKDhnIS
+9A8ag5ufKhWq4bKvoIuOZnV9bKUcbj+G69tr9PhpBIjEztdywuIltvCTfi4+tvev
+rlP3nH8OgxjgHJJWi1fGN5ekpibyg4V9QRcV1dpYI982+RPJpbQCBoyakjluk2gp
+otpX16y2+MyatpUuHihKS7wlLSLlWSD4QsqkNqyQhZjGqpqdNnBzZS3uRBbE8Drj
+4kd3E5l9c+kwIsG2GsW39wh5B8kYPmtoKZCKUXww3wyUV8Bqd01l3SP5F2Fhljod
+aA==
+-----END CERTIFICATE-----
+```
+
+### You may now click ***create*** 🙂
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2010.png" style={{ width: '100px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+## While waiting for the cluster to get created, we can proceed with the next step, which is configuring RBAC.
+
+<ScrollAwareNavButton href="/labs/5-configuring-rbac">
+  Next Section →
+</ScrollAwareNavButton>

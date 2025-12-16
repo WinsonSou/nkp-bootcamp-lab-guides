@@ -1,0 +1,143 @@
+## Logging into Workload Clusters and using K9s
+
+<br />
+1\. On the kubernetes console, click on the username on the top right hand side.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/generate-token.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+
+- Click on **Generate Token**
+
+2\. This will open up a new page that looks like the one in the image. You will only be able to see the clusters that you have access to. 
+In this case, is your own cluster.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/generate-kubernetes-token.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+
+3\. Click on the name of the cluster to login, you will be prompted to a login page, use the ntnxlab-ldap to login as per normal
+<br/>
+Enter the Username and Password for your Workspace Admin
+- **Username**: `${workspaceAdminUser}`
+- **Password**: `${workspaceAdminPass}`
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/generate-token-login.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+
+4\. After login you, you will be brought to the page which steps to setup your CLI / Terminal environment to work with the NKP cluster
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/generate-tokens-steps0.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+
+5\. Login to your Linux Jumphost. Windows 11 or Mac users can use the `ssh root@${jumpHostIp}` command. Else we have to use Putty.
+
+- **Jumphost IP:** `${jumpHostIp}`
+- **Username:** `${jumpHostUser}`
+- **Password:** `${jumpHostPassword}`
+
+5\. In your Jump host, run the list of command on the page as shown in the image, you can skip **Install and Set Up kubectl**, 
+start with **Copy Kubernetes CA Certificate From PEM**
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/generate-tokens-steps1.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+
+
+6\. If everything works as expected, the command `kubectl config get-contexts` should show the similiar output to below
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/show-context.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+8\. Type `kubectl get pods -A` and you will be prompted to open a browser to access a link. Copy and paste the link into the browser.
+### IF YOU ARE USING PUTTY, DO NOT PRESS CONTROL+C TO COPY, SIMPLY HIGHLIGHTING THE TEXT WILL GET IT COPIED TO CLIPBOARD
+### MAC USERS, PRESS COMMAND+V TO PASTE. WINDOWS USERS RIGHT CLICK TO PASTE
+<br/>
+<br/>
+
+9\. Visit the copied link in your browser and you will be greeted with a logon screen. Login using the ***ntnxlab-ldap***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2033.png" style={{ width: '400px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+10\. In the terminal, type `k9s` and press ***Enter***. You will be greeted with a Terminal User Interface (or Text User Interface)
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2035.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+11\. Type `:pods` and press ***Enter***. This shows you all the Pods within the cluster Default Namespace.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2036.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+12\. Press `0` (zero) This will show you the Pods in ALL namespaces. Press `Up` to `Down` to navigate
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2037.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+13\. press ***shift + a*** This will sort the pods by Age in Decending order. Press  ***shift + a*** again to sort in Ascending order
+
+14\. Press ***Up*** or ***Down*** to navigate to any Pod.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2038.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+15\. press `d`to Describe the selected Pod. Press ***Up*** or ***Down*** to navigate the description
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2039.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+16\. type `:svc`and press Enter. This shows you all the services within the cluster. Press `Up` to `Down` to navigate
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2040.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+17\. Select a service and press `d` on the keyboard. This will describe the service. Press `Up` to `Down` to navigate the description
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2041.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+18\. Press ***esc*** to go back
+
+19\. There are other commands in k9s that will smoothen your Kubernetes Journey. To view these commands. Press `shift + ?` to view all the available help commands
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2042.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+20\. Press `Control + c` to exit k9s
+
+<ScrollAwareNavButton href="/labs/8-creating-projects">
+  Next Section →
+</ScrollAwareNavButton>

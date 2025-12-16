@@ -1,0 +1,181 @@
+## Enabling Platform Applications
+
+<br/>
+<br/>
+
+1\. Click on ***Applications*** on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2043.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+2\. At the ***Logging*** Section of the Platform Applications, Click on the 3 Horizonal Dots for ***Rook Ceph***, Click ***Enable*** 
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2044.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+3\. Click on the Select All ***Checkbox*** and Click ***Enable*** 
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2045.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+4\. **Do the same for the following Logging Applications:**
+
+**Note** you may see some dependency error, it is safe to ignore it and go ahead to ***Enable***.
+
+- Rook Ceph Cluster
+- Grafana Loki
+- Fluent Bit
+- Logging Operator
+- Grafana Logging
+
+**Note** you may see some dependency error, it is safe to ignore it and go ahead to ***Enable***.
+
+<div style={{ display: 'flex', justifyContent: 'center', }}>
+  <img src="/images/labs/enabled-apps.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+5\. Scroll down to Service Mesh Section. Click on the 3 Horizontal Dots for Istio Service Mesh. Click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2047.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+6\. Click on the Select All ***Checkbox*** to select all Clusters. Then click ***Configuration***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2048.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+
+### DO NOT CLICK ENABLE YET!
+
+<br/>
+<br/>
+
+7\. Copy and paste the following into the ***Workspace Configuration***
+
+```yaml
+istioOperator:
+  meshConfig:
+    enableTracing: true
+    defaultConfig:
+      tracing:
+        sampling: 100.0
+        max_path_tag_length: 256
+        custom_tags:
+          clusterID:
+            environment:
+              name: ISTIO_META_CLUSTER_ID
+    defaultProviders:
+      tracing:
+        - localTrace
+      metrics:
+        - prometheus
+    extensionProviders:
+      - name: localTrace
+        zipkin:
+          service: jaeger-jaeger-operator-jaeger-collector.istio-system.svc.cluster.local
+          port: 9411
+```
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2049.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+8\. Click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2050.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+9\. Click on ***Applications*** on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2043.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+10\. Scroll down to Service Mesh Section. Click on the 3 Horizontal Dots for ***Kiali***. Click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2051.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+11\. Click on the Select All ***Checkbox*** to select all Clusters. Then click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2052.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+12\. Click on ***Applications*** on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2043.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+13\. Scroll Down to Service Mesh Section. Click on the 3 Horizontal Dots for ***Jaeger***. Click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2053.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+14\. Click on the Select All ***Checkbox*** to select all Clusters. Then click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2054.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+15\. Click on ***Applications*** on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2043.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+16\. Scroll Down to Observability Section. Click on the 3 Horizontal Dots for ***NKP Insights***. Click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2055.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+17\. Click on the Select All ***Checkbox*** to select all Clusters. Then click ***Enable***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2056.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+<ScrollAwareNavButton href="/labs/7-logging-into-workload-clusters">
+  Next Section →
+</ScrollAwareNavButton>

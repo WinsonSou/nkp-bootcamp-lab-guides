@@ -1,0 +1,135 @@
+## Deploying Applications using **Continuous Deployment** via FluxCD
+
+1\. Login to your Kommander UI.
+
+2\. If you are logged into the UI using the ***Project Admin User***, Please Logout.
+
+3\. Login as Workspace Admin:
+    - **Username:** `${workspaceAdminUser}`
+    - **Password:** `${workspaceAdminPass}`
+
+<br />
+
+
+4\. Click on Projects on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2058.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+5\. Click Create Project
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2080.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+6\. Enter the following Fields:
+- **Project Name:** Give it another creating project name, coz you're creative! 👨‍🎨
+- **Select Manually Select Clusters**
+- **Click on the Cluster Checkbox**
+- Click **Save**
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2081.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+7\. Click on Continue to Project
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2082.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+8\. Click on Continuous Deployment (CD)
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2083.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+9\. Click Add GitOps Source
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2084.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+10\. Key in the following:
+- **ID (name):** `sockshop`
+- **Repository URL:** `https://github.com/WinsonSou/nkp-demo-sockshop`
+- **Git Ref Type**: ***Branch***
+- **Branch Name:** `master`
+- **Path:** `./`
+- **Primary Git Secret:** None
+- Click **Save**
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2085.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+11\. Login to your Linux Jumphost. Windows 11 or Mac users can use the `ssh root@${jumpHostIp}` command. Else we have to use Putty.
+
+- **Jumphost IP:** `${jumpHostIp}`
+- **Username:** `${jumpHostUser}`
+- **Password:** `${jumpHostPassword}`
+
+12\. In the Terminal, run the following command
+
+```bash
+k9s
+```
+
+13\. Type `:pods` and press Enter. Then Press `0` to show pods from all namespaces. You should start to see all the pods getting created
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2086.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+<br></br>
+<br></br>
+
+14\. Type `:svc` and press Enter to list all the services in the Cluster.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/flux-cluster-services.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+<br></br>
+<br></br>
+
+
+15\. Then type `/front-end` to filter the service for the newly deployed application via FluxCD
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/flux-filtered-services.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+<br></br>
+<br></br>
+
+16\. Visit the IP Address shown on the EXTERNAL-IP. You should see something like this. Do note that it takes some time to deploy so we will need to be patient. 
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/sockshop.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+<br></br>
+<br></br>
+
+
+<ScrollAwareNavButton href="/labs/11-logging-monitoring-observe">
+  Next Section →
+</ScrollAwareNavButton>

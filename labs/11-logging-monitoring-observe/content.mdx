@@ -1,0 +1,192 @@
+## Monitoring, Logging, Tracing
+
+1\. Ensure you are logged in as a ***Workspace Admin user***
+
+2\. If you are not, please Logoff and Login using the below credentials:
+    - **Username:** `${workspaceAdminUser}`
+    - **Password:** `${workspaceAdminPass}`
+
+
+<br />
+<br />
+
+3\. Click on Clusters on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2087.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+4\. In the Clusters View, Click on the 3 Horizontal Dots at the bottom left of the Cluster Tile to expose all the available dashboards. Select ***Grafana***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2088.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+5\. The Default Dashboard shows you an overview of the Kubernetes Cluster you are viewing metrics for
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2089.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+6\. Click on ***Dashboards*** to show all the Default Dashboards that come with NKP, depending on the Platform Applications which are enabled
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2090.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2091.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+7\. Select ***Kubernetes / Compute Resources / Namespace (Workloads)***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2092.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+8\. At the namespace Drop Down Box, Select the ***Namespace (Project Name)*** where you deployed your applications. It will show you the metrics of all the Pods within that Namespace
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2093.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+9\. Head back to the NKP Kommander UI.
+
+10\. In the Clusters View, Click on the 3 Horizontal Dots at the bottom left of the Cluster Tile to expose all the available dashboards. Select ***Grafana Logging***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2094.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+11\. Click on Dashboards to show the Default Logging Dashboard
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2090.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+12\. Select ***Logging Dashboard via Loki***. This is the Default Loki Log Explorer
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2095.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+13\. Select a Service and key in any variables to view the logs of a service
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2096.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+14\. Click on ***Explore*** on the Left Pane. This allows us to create custom views of logs
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2097.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+15\. One good way to viewing logs is to select the namespace in question, and it will populate all the logs for that particular namespace. helpful in finding errors across services within a particular namespace
+
+Do so by selecting:
+- **Label**: `namespace`
+- **Value:** name of your project your created
+-Click on ***Run Query*** for a Snapshot view, or Click on ***Live*** for a Live View
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2098.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+16\. Lastly, lets take a look at our Service Mesh
+
+17\. Head back to the NKP Kommander UI.
+
+18\. In the ***Clusters*** View, Click on the 3 Horizontal Dots at the bottom left of the Cluster Tile to expose all the available dashboards. Select ***Kiali***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2099.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+19\. You will be greeted with the Kaili Overview which shows all the Namespaces within your Cluster. Click on the 3 Vertical Dots of your ***Project Namespace*** which you created the Microservice application
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%20100.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+20\. You should see an Empty Graph. Select the ***Timeframe*** to be the last 6 hours. If you still dont see traffic, make sure you send sufficient requests to the Application
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%20101.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+21\. Lastly, in a Microservice Application, it's important to be able to trace traffic between all the microservices to ensure health of the application. We can use ***Jaeger*** for that.
+
+22\. Head back to the NKP Kommander UI.
+
+23\. In the ***Clusters*** View, Click on the 3 Horizontal Dots at the bottom left of the Cluster Tile to expose all the available dashboards. Select ***Jaeger***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%20102.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+24\. In the ***Jaeger*** UI, under ***Service***, Select productpage. Click on Find Traces
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%20103.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+25\. Click on one of the results, you will be able to see the traces within that particular result
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%20104.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%20105.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br />
+<br />
+
+<br/>
+<br/>
+
+<br/>
+
+
+<ScrollAwareNavButton href="/labs/12-simplified-platform-engineering">
+  Next Section →
+</ScrollAwareNavButton>

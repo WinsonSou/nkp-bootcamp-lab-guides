@@ -1,0 +1,47 @@
+## Creating Workspaces
+
+1\. Login the Management Cluster Kommander UI by **Right Clicking** on the below link opening a **New Browser Tab**.
+<br/>
+### ${kommanderUrl}
+
+### Use **ntnxlab-ldap** as the authentication provider.
+<div style={{ width: '50%', margin: '0 auto', display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+       <img src="/images/labs/login-page.png" style={{ width: '100%', height: 'auto' }} />
+</div>
+
+
+2\. Use the following Username and Password:
+- ***Username:*** `${username}`
+- ***Password:*** `${password}`
+
+### First lets understand what is a Workspace.
+A Workspace is a **multi-tenanted** construct that logically groups Kubernetes Clusters (NKP or any CNCF Kubernetes Distribution) to maintain a **similiar configuration** with with certain configurations automatically federated to those clusters. 
+Workspaces give you the flexibility to represent your organization in a way that makes sense for your teams or tenants. For example, you can create **workspaces to separate clusters according to departments, products, or business functions**.
+Additionally Workspaces also provide hard multi-tenancy by ensuring Tenants and Clusters which are assigned to a particular Workspace is not visible to other Tenants and Workspaces.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/workspace.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+3\. Click on the Scope Selector, then click ***Create Workspace***.
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image.png" style={{ width: 'auto', height: 'auto'}} />
+</div>
+<br/>
+<br/>
+
+4\. Give the Workspace a Name, then click ***Create***.
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%201.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+## One more step before we create our First cluster!
+
+
+<ScrollAwareNavButton href="/labs/3-creating-infra-provider">
+  Next Section →
+</ScrollAwareNavButton>

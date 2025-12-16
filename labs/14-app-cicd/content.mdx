@@ -1,0 +1,124 @@
+## Backing Up Stateful Applications using Velero
+
+1\. Lets generate the configuration for Velero to use your newly created Object Storage Bucket.
+
+Enter the name of the bucket you created, then click **Apply Changes** to see the configuration with your bucket name:
+
+<InteractiveDynamicText
+  language="yaml"
+  title="Velero Configuration"
+  inputs={[
+    {
+      name: 'bucketName',
+      label: 'Bucket Name',
+      placeholder: 'Enter your bucket name (lowercase)',
+      defaultValue: 'velero'
+    }
+  ]}
+  content={`configuration:
+  backupStorageLocation:
+    - bucket: ${'${'}bucketName${'}'}
+      config:
+        region: us-east-1
+        s3Url: http://${'${'}objectStoreIP${'}'}
+        s3ForcePathStyle: true
+        insecureSkipTLSVerify: true
+        profile: default
+      provider: aws
+      credential:
+        key: aws
+        name: velero-nutanix-credentials
+  features: EnableCSI
+  uploaderType: kopia
+  volumeSnapshotLocation:
+    - bucket: ${'${'}bucketName${'}'}
+      config:
+        region: us-east-1
+        s3Url: http://${'${'}objectStoreIP${'}'}
+      provider: aws
+      credential:
+        key: aws
+        name: velero-nutanix-credentials
+credential:
+  key: aws
+  name: velero-nutanix-credentials
+deployNodeAgent: true
+initContainers:
+  - image: velero/velero-plugin-for-aws:v1.7.0
+    imagePullPolicy: IfNotPresent
+    name: velero-plugin-for-aws
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
+  - image: velero/velero-plugin-for-csi:v0.7.1
+    imagePullPolicy: IfNotPresent
+    name: velero-plugin-for-csi
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+nodeAgent:
+  annotations:
+    secret.reloader.stakater.com/reload: dkp-velero
+  priorityClassName: dkp-critical-priority
+  resources:
+    limits: null`}
+/>
+
+6\. Click on the ***Details*** button to get more information about the alert. 
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/nkp-insights-details-button.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+7\. Here you would be able to see the Root Cause Analysis as well as potential solutions to the Alert.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/nkp-insights-details-page.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+8\. At the Main Kommander Dashboard, Search for `throttling`
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/nkp-insights-throttling-search.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+9\. Click on Details of the Alert which states Throttling
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/nkp-insights-throttling-details.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+10\. Click on the Link to ***Dashboard*** to visit the affected entitiy in the Kubernetes Dashboard
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/nkp-insights-throttling-details-page.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+11\. Click on the Link to ***View Metrics*** to visit the affected entitiy in Prometheus
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/nkp-insights-throttling-details-page.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+
+
+# **That's it! You have completed the Lab! I truly hope you have enjoyed your time in this session!**
+
+
+
+
+# **That's it! You have completed the Lab! I truly hope you have enjoyed your time in this session!**

@@ -1,0 +1,122 @@
+## Creating Projects
+
+<br />
+
+1\. In your linux terminal, type `kubectl get ns`. This will list all namespaces within your cluster. Observe which namespaces are currently available.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2057.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+2\. Click on ***Projects*** on the Left Pane
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2058.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+3\. Click ***Create Project***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2059.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+6\. Fill in the following details:
+- **Project Name:** Give your project a cool name, cause you're cool! 😎
+- **Namespace labels →** Click ***Add Label***
+- **Key**: `istio-injection`
+- **Value**: `enabled`
+- **Select Manually Select Clusters**
+- Click on the Selection ***check box*** to select the clusters
+- Click ***Create***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2060.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+7\. In your Terminal type `kubectl get ns` to list all the active namespaces in the cluster. You should see your newly created Project's Namespace come up
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2061.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+8\. In the NKP UI, Click on ***Continue to Project***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2062.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+9\. Click on ***Role Bindings***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2063.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+10\. At your NKP Project Admin Username Row, Click on ***Add Roles***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/project-admin-role.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+11\. Click on the box in Roles. Select: 
+- `App Deployer`
+- `Auditor`
+- `Configuration Manager`
+- `Kommander Project Admin Role`
+- `Kommander Workspace View Role (Inherited)` (This is Required for Project Admins to login to the UI)
+- Click ***Save***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2065.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+12\. Logout of UI by Clicking on the username at the top right, Select **Log Out**
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2025.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+13\. Login using **ntnxlab-ldap**
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2026.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+14\. Enter the Username and Password for your Project Admin
+- **Username**: `${projectAdminUser}`
+- **Password**: `${projectAdminPass}`
+
+15\. You should be logged in with a Project Admin account according to your RBAC roles. We can see only your Workspace information, but cant make any changes. 
+We can see other Projects, but cant make any changes, however we can see and edit our own project.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2066.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+<br />
+
+<ScrollAwareNavButton href="/labs/9-deploying-apps-helm">
+  Next Section →
+</ScrollAwareNavButton>

@@ -1,0 +1,191 @@
+## Configuring Role Based Access Control (RBAC)
+
+1\. Select the Workspace that you created by Clicking on the Dropdown Box on the Top Left
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%202.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+4\. Select ***Access Control***, Select ***Cluster Roles*** 
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/cluster-roles.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+5\. Create a new role by clicking on ***Create Role***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2011.png" style={{ width: '100px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+6\. Role Name: `istio-admin`
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2012.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+7\. Click on ***Add Rule***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2013.png" style={{ width: '100px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+8\. Configure the following settings:
+   - **Select Rule Type**: ***Resources***
+   - **Resources**: Key in the following:
+     - `gateways` then press ***Tab***
+     - `virtualservices` then press ***Tab***
+     - `destinationrules` then press ***Tab***
+   - **Resource Names**: Leave Blank
+   - **API Groups**: Key in `networking.istio.io` then press ***Tab***
+   - **Verbs**: Select ***\* (All Verbs)***
+   - Click ***Save***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2014.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+9\. Click ***Save*** again
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2015.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+10\. Select Access Control, Select ***Cluster Role Bindings***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2016.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+11\. Click on ***Create Group***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2017.png" style={{ width: '800px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+12\. Configure the following:
+    - **Name**: Enter `${ldapworkspaceAdminUser}`
+    - **Identity Provider Users**:
+      - Click ***Add User***
+      - Enter `${ldapworkspaceAdminUser}`
+    - Click ***Save***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2018.png" style={{ width: '600px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+13\. At the Group you just created, Click on ***Add Roles***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2019.png" style={{ width: '900px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+14\. Click on the empty box in Roles. Select the following roles:
+    - `Workspace Cluster Admin Role`
+    - `Workspace Admin Role`
+    - `istio-admin`
+    - `Kommander Workspace Admin`
+    - Then click **Save**
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2020.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+15\. Click on ***Create Group*** once more
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2021.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+16\. Configure the following:
+    - **Name**: `${ldapprojectAdminUser}`
+    - **Identity Provider Users**:
+      - Click ***Add User***
+      - Enter `${ldapprojectAdminUser}`
+    - Click ***Save***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2022.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+17\. On the newly created ***${ldapprojectAdminUser}*** Group, Click on ***Add Roles***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2023.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+18\. Select `Kommander Workspace View Role`, Click ***Save***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2024.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+19\. Logout of UI by Clicking on the username at the top right, Select ***Log Out***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2025.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+20\. Login using ***ntnxlab-ldap***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2026.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+21\. Enter your credentials:
+    - **Username:** `${workspaceAdminUser}`
+    - **Password:** `${workspaceAdminPass}`
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2027.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+22\. You should be logged in with a Workspace Admin account according to your RBAC roles. We can only see the Workspace we created and make changes in the Workspace. But we cant see any other Workspace.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2028.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+
+<ScrollAwareNavButton href="/labs/6-enabling-platform-applications">
+  Next Section →
+</ScrollAwareNavButton>

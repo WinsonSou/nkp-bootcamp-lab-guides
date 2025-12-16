@@ -1,0 +1,132 @@
+## Deploying Applications using Helm
+
+1\. Login to your Linux Jumphost. Windows 11 or Mac users can use the `ssh root@${jumpHostIp}` command. Else we have to use Putty.
+
+- **Jumphost IP:** `${jumpHostIp}`
+- **Username:** `${jumpHostUser}`
+- **Password:** `${jumpHostPassword}`
+
+2\. In the Kommander UI, Note your Project Namespace
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2067.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+3\. Run the following commands to install a Microservice Application using Helm. Remember to change the **Project_Namespace**  from the value you got above! You can use ***Tab*** key for autocompletion! 
+
+```bash
+helm repo add evry-ace https://evry-ace.github.io/helm-charts/
+helm install istio-bookinfo evry-ace/istio-bookinfo -n **PROJECT_NAMESPACE**
+```
+
+4\. Now as the helm chart automatically deploys the VirtualService and Gateway as *example.com*, we need to make some changes. Hope you're good with ***VIM***!
+
+5\. Run the following command `k9s`
+
+6\. Type `:virtualservice` and press ***Enter***. Then Press `0` to show virtualservices from all namespaces
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2068.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+7\. Press `e` to edit the Virtualservice. Use the Keyboard to Navigate down to ***- example.com***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2069.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+8\. Press `i` to enter Insert Mode. Backspace all the way to remove ***example.com***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2070.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+9\. Type `"*"` 
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2071.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+10\. Then press ***esc*** then press ***:wq*** and Enter
+
+11\. You will see the Hosts change to `"*"` 
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2072.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+12\. Now lets do this for Gateway as well
+
+13\. Type `:gateway` and press Enter
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2073.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+14\. Select the Gateway and press `e` to edit the gateway
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2074.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+15\. Navigate using the arrow keys on the keyboard all the way down to ***- example.com***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2075.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+16\. Press `i` to enter Insert Mode. Backspace all the way to remove ***example.com***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2076.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+17\. Type in `"*"`
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2077.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+18\. Then press `esc` then press `:wq` and Enter
+
+19\. Now type `:svc` and press `0` to view all the services. then type `/gateway` to filter all services with the name gateway
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2078.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+20\. Note the External IP. Open a Web Browser, and browse to that IP using HTTP. e.g. if the External IP is 10.55.49.74, use http://10.55.49.74/productpage and you will be presented with this page.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/image%2079.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+<ScrollAwareNavButton href="/labs/10-deploying-apps-using-flux">
+  Next Section →
+</ScrollAwareNavButton>

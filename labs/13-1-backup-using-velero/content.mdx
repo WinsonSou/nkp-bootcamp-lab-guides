@@ -1,0 +1,120 @@
+## Backing Up Stateful Applications using Velero
+
+1\. Make sure you are logged into your Linux Jumphost. If not, Windows 11 or Mac users can use the `ssh root@${jumpHostIp}` command. Else we have to use Putty.
+
+- **Jumphost IP:** `${jumpHostIp}`
+- **Username:** `${jumpHostUser}`
+- **Password:** `${jumpHostPassword}`
+
+3\. First lets create our Object Store Buckets.
+
+4\. Login to Nutanix Objects using the below URL, and using the Access Key and Secret Key.
+    - **Nutanix Objects URL:** `${objectStoreURL}`
+    - **Access Key:** `${objectStoreAccessKey}`
+    - **Secret Key:** `${objectStoreSecretKey}`
+
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/objects-login.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+4\. On the Top Left, Click on ***Create Bucket***
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/objects-create-bucket.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+5\. Give the Bucket a Creative Name. 😎 BUT IT CAN ONLY BE LOWERCASE! Then click ***Create***
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/objects-bucket-name.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+6\. First we need to create a secret with the Access and Secret Key so that Velero knows what credentials to use when accessing the Object Store.
+
+We need the Tenant ID. You can find it per below.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2029.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/image%2030.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+Enter your Tenant ID as the namespace below, then click **Apply Changes** to generate the command with your credentials:
+
+<InteractiveDynamicText
+  language="bash"
+  title="Create Velero Secret"
+  inputs={[
+    {
+      name: 'namespace',
+      label: 'Tenant ID / Namespace',
+      placeholder: 'Enter your tenant ID',
+      defaultValue: 'kommander'
+    }
+  ]}
+  content={`kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: velero-nutanix-credentials
+  namespace: ${'${'}namespace${'}'}
+type: Opaque
+stringData:
+  aws: |
+    [ntnx-objects-nkp]
+    aws_access_key_id = ${'${'}objectStoreAccessKey${'}'}
+    aws_secret_access_key = ${'${'}objectStoreSecretKey${'}'}
+EOF`}
+/>
+
+
+7\. Paste the copied code above into the terminal and press ***Enter***.
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/velero-apply-secret.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+
+8\. Head over to the Kommander UI. Click on ***Applications*** on the Left Sidebar and Scroll to ***Velero***.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/velero-enable.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+9\. Click on the 3 Horizonal Dots and Click Enable.
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/velero-enable-app.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+8\. Click on the Checkbox to select your clusters, then click on Configuration. **Do not click Enable**
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+    <img src="/images/labs/velero-enable-select-cluster.png" style={{ width: 'auto', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+## Head to the next section to generate your configuration file.
+
+
+
+<ScrollAwareNavButton href="/labs/13-2-backup-using-velero">
+  Next Section →
+</ScrollAwareNavButton>

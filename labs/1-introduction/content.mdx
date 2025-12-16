@@ -1,0 +1,75 @@
+import Image from 'next/image'
+
+# Welcome to the Nutanix Kubernetes Platform Lab Guide
+
+## Your Lab Environment
+
+You have been assigned a lab environment with the following components:
+- Jumphost 
+- IP Address Ranges to create your cluster
+- Username and Passwords
+- Assigned Nutanix Cluster
+
+### Dont worry. All of these details will be automatically available during the lab.
+
+You will see information snippets similiar to what you see below. You can simply click on the copy button to copy the values. 
+
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/1-introduction/copy.gif" alt="Copy Button Demo" style={{ width: '400px', height: 'auto' }} />
+</div>
+<br></br>
+<br></br>
+
+## Try it out!
+**Username**: `${username}`
+
+**Paste it below**: <input type="text" placeholder="Paste your text here" style={{width: '100%', padding: '10px', marginTop: '5px',border: '1px solid #ccc', borderRadius: '4px' }} />
+
+There might also be entire blocks of code that you might need to copy. You can simply click on the copy button to copy the code block and paste it in your terminal!
+<div style={{ display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>
+  <img src="/images/labs/1-introduction/copy2.gif" alt="Copy Button Demo" style={{ width: '600px', height: 'auto' }} />
+</div>
+<br/>
+<br/>
+
+## Give it a spin!
+
+
+```bash
+# Verify cluster access
+kubectl cluster-info
+kubectl get nodes ${username}
+```
+**Paste it below**: <textarea placeholder="Paste the commands here" style={{width: '100%', padding: '10px', marginTop: '5px', border: '1px solid #ccc', borderRadius: '4px', minHeight: '100px', resize: 'vertical' }} />
+<br/>
+<br/>
+
+## Access your Jumphost Web UI!
+
+Navigate to: https://${jumpHostIp} (Make sure you Right Click and Select Open in New Tab!)
+
+Accept any SSL Errors (It's a lab.. Self Signed is fine. 😅)
+
+Right Click on the free space in the left pane, and select Open in Integrated Terminal
+<div style={{ width: '50%', margin: '0 auto', display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>        <img src="/images/labs/2025-11-25-09-04-16.png" style={{ width: '100%', height: 'auto' }} /> </div>
+
+Make sure you allow Clipboard access!
+
+<div style={{ width: '50%', margin: '0 auto', display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>        <img src="/images/labs/2025-11-25-09-03-19.png" style={{ width: '100%', height: 'auto' }} /> </div>
+
+You will see a Terminal pop up at the bottom!
+
+<div style={{ width: '100%', margin: '0 auto', display: 'flex', justifyContent: 'center', outline: "10px", border: '2px solid black', borderRadius: '8px', padding: '8px' }}>        <img src="/images/labs/2025-11-25-09-05-19.png" style={{ width: '100%', height: 'auto' }} /> </div>
+
+Here is where you will be running all your commands later on! No ssh or any fancy voodoo required! 
+
+## Now in the subsequent lab guides, when it asks you to login to your jumphost, just use the Web Terminal! 
+
+<br/>
+
+### Now that you're familiar with the Lab Guide. Let's get started with your Nutanix Kubernetes Platform adventure!
+<br/>
+<br/>
+<ScrollAwareNavButton href="/labs/2-creating-workspaces">
+  Next Section →
+</ScrollAwareNavButton>
